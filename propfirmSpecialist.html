@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>PropFirm Edge · Institutional Toolkit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0b0f15;
+      color: #e8edf2;
+      padding: 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    body.light-mode {
+      background: #f4f6fa;
+      color: #1a1e2b;
+    }
+
+    .app-container {
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo h1 {
+      font-weight: 700;
+      font-size: 1.9rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #00e5a1, #2eb8ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .light-mode .logo h1 {
+      background: linear-gradient(135deg, #0b7b5e, #0a5c8c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .theme-toggle {
+      background: #1e2530;
+      border: none;
+      color: #cbd5e1;
+      padding: 0.6rem 1.4rem;
+      border-radius: 2.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .light-mode .theme-toggle {
+      background: #ffffff;
+      color: #1e293b;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border: 1px solid #d1d9e6;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: #131a24;
+      padding: 0.4rem;
+      border-radius: 3rem;
+      width: fit-content;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.5);
+    }
+
+    .light-mode .tabs {
+      background: #ffffff;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 0.7rem 1.6rem;
+      border-radius: 2.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #9aa4b8;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: #00e5a1;
+      color: #0b0f15;
+      box-shadow: 0 0 15px #00e5a180;
+    }
+
+    .light-mode .tab-btn.active {
+      background: #0f3b4c;
+      color: white;
+    }
+
+    .panel {
+      display: none;
+      animation: fade 0.25s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fade { from { opacity: 0.3; } to { opacity: 1; } }
+
+    .card {
+      background: #111922;
+      border: 1px solid #232b38;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    }
+
+    .light-mode .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+    }
+
+    .card h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #c0e0ff;
+    }
+
+    .light-mode .card h2 {
+      color: #1e3b5a;
+    }
+
+    .input-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .field {
+      flex: 1 1 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #8a99b0;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .light-mode label {
+      color: #475569;
+    }
+
+    input, select {
+      background: #1e2632;
+      border: 1px solid #2f3b4c;
+      border-radius: 0.9rem;
+      padding: 0.75rem 1rem;
+      color: white;
+      font-weight: 500;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .light-mode input, .light-mode select {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+    }
+
+    input:focus, select:focus {
+      border-color: #00e5a1;
+      box-shadow: 0 0 10px #00e5a140;
+    }
+
+    .input-error {
+      border-color: #ff4d6d !important;
+      box-shadow: 0 0 8px #ff4d6d40 !important;
+    }
+
+    .error-message {
+      color: #ff8a9a;
+      font-size: 0.7rem;
+      font-weight: 500;
+      margin-top: 0.15rem;
+    }
+
+    button {
+      background: #00e5a1;
+      border: none;
+      color: #0b0f15;
+      font-weight: 700;
+      padding: 0.8rem 1.8rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    button:hover {
+      background: #00cc8c;
+    }
+
+    .light-mode button {
+      background: #0b3b4f;
+      color: white;
+    }
+
+    .results {
+      margin-top: 1.5rem;
+      background: #0f1822;
+      border-radius: 1.2rem;
+      padding: 1.2rem;
+      border-left: 4px solid #00e5a1;
+    }
+
+    .light-mode .results {
+      background: #f8fafc;
+      border-left-color: #0b3b4f;
+    }
+
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .scenario-card {
+      background: #1a2332;
+      padding: 1rem;
+      border-radius: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .light-mode .scenario-card {
+      background: #eef2f6;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin-left: 0.5rem;
+    }
+
+    .badge-green {
+      background: #00b578;
+      color: #fff;
+    }
+
+    .badge-red {
+      background: #d43d5e;
+      color: #fff;
+    }
+
+    hr {
+      border-color: #2a3644;
+      margin: 1.2rem 0;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #6a788b;
+      margin-top: 1rem;
+    }
+
+    .light-mode .footer {
+      color: #4b5563;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 0.8rem; }
+      .tab-btn { padding: 0.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      <div class="logo">
+        <h1>⚡ PropFirm Edge</h1>
+      </div>
+      <button id="themeToggle" class="theme-toggle">🌓 Dark/Light</button>
+    </div>
+
+    <div class="tabs" id="tabContainer">
+      <button class="tab-btn active" data-tab="consistency">📊 Consistency Fixer</button>
+      <button class="tab-btn" data-tab="risk">📐 Risk & Position Size</button>
+      <button class="tab-btn" data-tab="strategy">🎯 Strategy Generator</button>
+    </div>
+
+    <!-- PANEL 1: Consistency Score Fixer -->
+    <div class="panel active" id="panel-consistency">
+      <div class="card">
+        <h2>🔍 Consistency Dilution Blueprint</h2>
+        <div class="input-group">
+          <div class="field">
+            <label>💰 Current Total Profit ($)</label>
+            <input type="number" id="totalProfit" placeholder="4200" step="any">
+          </div>
+          <div class="field">
+            <label>🏆 Best Day Profit ($)</label>
+            <input type="number" id="bestDayProfit" placeholder="2100" step="any">
+          </div>
+          <div class="field">
+            <label>📏 Consistency Rule (%)</label>
+            <input type="number" id="consistencyPercent" placeholder="35" step="any" value="35">
+          </div>
+          <div class="field">
+            <label>📅 Min Trading Days Required</label>
+            <input type="number" id="minTradingDays" placeholder="5" step="any" value="5">
+          </div>
+        </div>
+        <button id="calcConsistency">📋 Generate Fix Roadmap</button>
+        <div id="consistencyResult" class="results" style="display: none;"></div>
+      </div>
+    </div>
+
+    <!-- PANEL 2: Multi-Platform Risk Calculator -->
+    <div class="panel" id="panel-risk">
+      <div class="card">
+        <h2>🧮 Institutional Position Sizer</h2>
+        <div class="input-group">
+          <div class="field">
+            <label>📡 Platform</label>
+            <select id="platformSelect">
+              <option value="mt5">MetaTrader 5</option>
+              <option value="exness">Exness</option>
+              <option value="ctrader">cTrader</option>
+              <option value="dxTrade">DXtrade</option>
+              <option value="matchTrader">Match-Trader</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>🏷️ Asset Class</label>
+            <select id="assetClass">
+              <option value="forex">Forex (EURUSD etc)</option>
+              <option value="gold">Gold (XAUUSD)</option>
+              <option value="crypto">Crypto (BTCUSD)</option>
+              <option value="index">Indices (US30/NAS100)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>📍 Entry Price</label>
+            <input type="number" id="entryPrice" placeholder="1.2345" step="any">
+          </div>
+          <div class="field">
+            <label>🛑 Stop Loss</label>
+            <input type="number" id="stopLoss" placeholder="1.2300" step="any">
+          </div>
+          <div class="field">
+            <label>🎯 Take Profit</label>
+            <input type="number" id="takeProfit" placeholder="1.2450" step="any">
+          </div>
+          <div class="field">
+            <label>📈 Direction</label>
+            <select id="direction">
+              <option value="buy">Buy (Long)</option>
+              <option value="sell">Sell (Short)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>🏦 Account Balance ($)</label>
+            <input type="number" id="accountBalance" placeholder="10000" step="any">
+          </div>
+          <div class="field">
+            <label>⚠️ Risk Mode</label>
+            <select id="riskMode">
+              <option value="percent">Percentage (%)</option>
+              <option value="fixed">Fixed Amount ($)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>📉 Risk Value</label>
+            <input type="text" id="riskValue" placeholder="1% or 200" value="1%">
+          </div>
+        </div>
+        <button id="calcRisk">⚡ Generate 4 Scenarios</button>
+        <div id="riskResult" class="results" style="display: none;"></div>
+      </div>
+    </div>
+
+    <!-- PANEL 3: Strategy Generator -->
+    <div class="panel" id="panel-strategy">
+      <div class="card">
+        <h2>📈 Quantitative Strategy & Risk Ruin</h2>
+        <div class="input-group">
+          <div class="field">
+            <label>🎯 Profit Target ($)</label>
+            <input type="number" id="targetProfit" placeholder="8000" step="any">
+          </div>
+          <div class="field">
+            <label>📉 Max Drawdown Limit ($)</label>
+            <input type="number" id="maxDrawdown" placeholder="2500" step="any">
+          </div>
+          <div class="field">
+            <label>💼 Current Balance ($)</label>
+            <input type="number" id="currentBalanceStrat" placeholder="100000" step="any">
+          </div>
+          <div class="field">
+            <label>📊 Risk per Trade (%)</label>
+            <input type="number" id="riskPerTrade" placeholder="1" step="any" value="1">
+          </div>
+          <div class="field">
+            <label>🏆 Win Rate (%)</label>
+            <input type="number" id="winRate" placeholder="45" step="any" value="45">
+          </div>
+          <div class="field">
+            <label>📐 Risk:Reward (R:R)</label>
+            <input type="number" id="rewardRatio" placeholder="2" step="any" value="2">
+          </div>
+        </div>
+        <button id="generateStrategy">🚀 Generate Expectancy Report</button>
+        <div id="strategyResult" class="results" style="display: none;"></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Built by The Phillip Of Wallstreet. Good luck with your trading, and thank you for using our website service!
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const body = document.body;
+      const themeBtn = document.getElementById('themeToggle');
+      themeBtn.addEventListener('click', () => {
+        body.classList.toggle('light-mode');
+        themeBtn.innerHTML = body.classList.contains('light-mode') ? '☀️ Light Mode' : '🌓 Dark/Light';
+      });
+
+      const tabs = document.querySelectorAll('.tab-btn');
+      const panels = {
+        consistency: document.getElementById('panel-consistency'),
+        risk: document.getElementById('panel-risk'),
+        strategy: document.getElementById('panel-strategy')
+      };
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabs.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const key = btn.getAttribute('data-tab');
+          for (let [k, panel] of Object.entries(panels)) {
+            panel.classList.toggle('active', k === key);
+          }
+        });
+      });
+
+      // ---------- DYNAMIC VALIDATION HELPERS ----------
+      function setErrorStyle(input, hasError) {
+        if (hasError) input.classList.add('input-error');
+        else input.classList.remove('input-error');
+      }
+
+      // ---------- CONSISTENCY FIXER (ADVANCED) ----------
+      document.getElementById('calcConsistency').addEventListener('click', () => {
+        const totalProfit = parseFloat(document.getElementById('totalProfit').value);
+        const bestDay = parseFloat(document.getElementById('bestDayProfit').value);
+        const rulePercent = parseFloat(document.getElementById('consistencyPercent').value);
+        const minDays = parseFloat(document.getElementById('minTradingDays').value);
+        const resDiv = document.getElementById('consistencyResult');
+        
+        if (isNaN(totalProfit) || isNaN(bestDay) || isNaN(rulePercent) || isNaN(minDays) || totalProfit <= 0 || bestDay <= 0 || rulePercent <= 0 || minDays < 1) {
+          resDiv.style.display = 'block';
+          resDiv.innerHTML = '<span style="color:#ff8a8a;">❌ Fill all fields with valid positive numbers (min days ≥1).</span>';
+          return;
+        }
+        
+        const maxAllowedPercent = rulePercent / 100;
+        const currentRatio = bestDay / totalProfit;
+        const isViolating = currentRatio > maxAllowedPercent;
+        
+        let html = `<div><strong>📊 Current:</strong> Best day $${bestDay.toFixed(2)} = ${(currentRatio*100).toFixed(1)}% of total. Rule max: ${rulePercent}%.</div>`;
+        
+        if (!isViolating) {
+          html += `<div style="color:#00e5a1; margin-top:0.6rem;">✅ Consistency rule satisfied. No dilution needed.</div>`;
+        } else {
+          const requiredTotal = bestDay / maxAllowedPercent;
+          const additionalProfit = requiredTotal - totalProfit;
+          const safeDailyCap = requiredTotal * maxAllowedPercent; // max allowed per day after reaching target
+          
+          html += `<div style="color:#ffb86c; margin-top:0.8rem;">⚠️ Violation detected. Dilution plan:</div>`;
+          html += `<div style="margin-top:0.5rem;"><strong>🔮 Required total profit:</strong> $${requiredTotal.toFixed(2)} (additional $${additionalProfit.toFixed(2)})</div>`;
+          
+          const estDays = Math.max(minDays, Math.ceil(additionalProfit / (safeDailyCap * 0.7)));
+          const avgDaily = additionalProfit / estDays;
+          
+          html += `<ul style="margin-top:0.5rem; margin-left:1.2rem;">
+            <li><strong>🗓️ Remaining trading days needed:</strong> ~${estDays} (minimum ${minDays} required)</li>
+            <li><strong>📆 Daily profit target:</strong> ~$${avgDaily.toFixed(2)} per day</li>
+            <li><strong>🚫 Max safe daily profit cap:</strong> <span style="color:#00e5a1;">$${safeDailyCap.toFixed(2)}</span> (do not exceed this in any single future day)</li>
+          </ul>`;
+          html += `<div style="font-size:0.85rem; margin-top:0.6rem;">📌 After reaching target, best day becomes ${rulePercent}% of total.</div>`;
+        }
+        resDiv.style.display = 'block';
+        resDiv.innerHTML = html;
+      });
+
+      // ---------- RISK CALCULATOR (ASSET-SPECIFIC + SCENARIOS) ----------
+      function getPointValue(asset) {
+        if (asset === 'forex') return 10;      // $10 per pip per standard lot
+        if (asset === 'gold') return 100;      // $100 per dollar move
+        if (asset === 'crypto') return 1;      // $1 per dollar move
+        if (asset === 'index') return 5;       // e.g., US30 ~$5 per point
+        return 10;
+      }
+
+      document.getElementById('calcRisk').addEventListener('click', () => {
+        const platform = document.getElementById('platformSelect').value;
+        const asset = document.getElementById('assetClass').value;
+        const entry = parseFloat(document.getElementById('entryPrice').value);
+        const sl = parseFloat(document.getElementById('stopLoss').value);
+        const tp = parseFloat(document.getElementById('takeProfit').value);
+        const direction = document.getElementById('direction').value;
+        const balance = parseFloat(document.getElementById('accountBalance').value);
+        const riskMode = document.getElementById('riskMode').value;
+        const riskRaw = document.getElementById('riskValue').value.trim();
+        const resDiv = document.getElementById('riskResult');
+        
+        // Clear errors
+        document.querySelectorAll('#panel-risk input').forEach(i => i.classList.remove('input-error'));
+        
+        let hasError = false;
+        if (isNaN(entry)) { setErrorStyle(document.getElementById('entryPrice'), true); hasError = true; }
+        if (isNaN(sl)) { setErrorStyle(document.getElementById('stopLoss'), true); hasError = true; }
+        if (isNaN(tp)) { setErrorStyle(document.getElementById('takeProfit'), true); hasError = true; }
+        if (isNaN(balance) || balance <= 0) { setErrorStyle(document.getElementById('accountBalance'), true); hasError = true; }
+        
+        if (direction === 'buy' && sl >= entry) {
+          setErrorStyle(document.getElementById('stopLoss'), true);
+          hasError = true;
+        }
+        if (direction === 'sell' && sl <= entry) {
+          setErrorStyle(document.getElementById('stopLoss'), true);
+          hasError = true;
+        }
+        
+        if (hasError) {
+          resDiv.style.display = 'block';
+          resDiv.innerHTML = '<span style="color:#ff8a8a;">❌ Fix invalid fields (SL must be below entry for Buy, above for Sell).</span>';
+          return;
+        }
+        
+        let riskAmount = 0;
+        let riskPercent = 0;
+        if (riskMode === 'percent') {
+          riskPercent = parseFloat(riskRaw.replace('%', ''));
+          if (isNaN(riskPercent) || riskPercent <= 0) riskPercent = 1;
+          riskAmount = (riskPercent / 100) * balance;
+        } else {
+          riskAmount = parseFloat(riskRaw);
+          if (isNaN(riskAmount) || riskAmount <= 0) riskAmount = 100;
+          riskPercent = (riskAmount / balance) * 100;
+        }
+        
+        if (riskAmount > balance) {
+          resDiv.style.display = 'block';
+          resDiv.innerHTML = '<span style="color:#ff8a8a;">❌ Risk amount exceeds account balance.</span>';
+          return;
+        }
+        
+        const slDistance = Math.abs(entry - sl);
+        const pointVal = getPointValue(asset);
+        let lotSize = 0;
+        if (asset === 'forex') {
+          const pips = slDistance / 0.0001;
+          lotSize = riskAmount / (pips * 10);
+        } else if (asset === 'gold') {
+          lotSize = riskAmount / (slDistance * 100);
+        } else if (asset === 'crypto') {
+          lotSize = riskAmount / slDistance;
+        } else if (asset === 'index') {
+          lotSize = riskAmount / (slDistance * pointVal);
+        }
+        
+        // Scenarios
+        const generateScenario = (label, entryAdj, slAdj, tpAdj, extraInfo = '') => {
+          const adjDist = Math.abs(entryAdj - slAdj);
+          let adjRisk = 0;
+          if (asset === 'forex') adjRisk = (adjDist / 0.0001) * 10 * lotSize;
+          else if (asset === 'gold') adjRisk = adjDist * 100 * lotSize;
+          else if (asset === 'crypto') adjRisk = adjDist * lotSize;
+          else if (asset === 'index') adjRisk = adjDist * pointVal * lotSize;
+          const reward = Math.abs(tpAdj - entryAdj) * (asset==='forex' ? (1/0.0001)*10 : (asset==='gold'?100: (asset==='crypto'?1:pointVal))) * lotSize;
+          return { label, adjRisk, reward, extraInfo };
+        };
+        
+        const slippagePips = 0.0002; // ~2 pips slippage
+        const spreadWiden = slDistance * 0.15; // 15% wider spread
+        
+        const scenarios = [
+          generateScenario('✅ Perfect Execution', entry, sl, tp),
+          generateScenario('⚠️ Slippage (-2 pips)', direction==='buy' ? entry+slippagePips : entry-slippagePips, 
+                          direction==='buy' ? sl+slippagePips : sl-slippagePips, tp, 'Entry delayed'),
+          generateScenario('📉 Spread Expansion', entry, direction==='buy' ? sl - spreadWiden : sl + spreadWiden, tp, 'Wider SL distance'),
+          generateScenario('🎯 50% Partial TP', entry, sl, (entry+tp)/2, 'Half position closed at partial TP')
+        ];
+        
+        let html = `<div><strong>📌 ${platform.toUpperCase()} | ${asset.toUpperCase()}</strong> | Direction: ${direction.toUpperCase()}</div>`;
+        html += `<div><strong>💰 Risk:</strong> $${riskAmount.toFixed(2)} (${riskPercent.toFixed(2)}%) | Lot Size: ${lotSize.toFixed(4)} lots</div>`;
+        html += `<div class="scenario-grid">`;
+        scenarios.forEach(sc => {
+          html += `<div class="scenario-card">
+            <div style="font-weight:700;">${sc.label}</div>
+            <div>Risk: $${sc.adjRisk.toFixed(2)}</div>
+            <div>Reward: $${sc.reward.toFixed(2)}</div>
+            <div style="font-size:0.7rem; color:#9aa4b8;">${sc.extraInfo || ''}</div>
+          </div>`;
+        });
+        html += `</div>`;
+        resDiv.style.display = 'block';
+        resDiv.innerHTML = html;
+      });
+
+      // ---------- STRATEGY GENERATOR (EXPECTANCY & RUIN) ----------
+      document.getElementById('generateStrategy').addEventListener('click', () => {
+        const target = parseFloat(document.getElementById('targetProfit').value);
+        const maxDD = parseFloat(document.getElementById('maxDrawdown').value);
+        const balance = parseFloat(document.getElementById('currentBalanceStrat').value);
+        const riskPct = parseFloat(document.getElementById('riskPerTrade').value);
+        const winRate = parseFloat(document.getElementById('winRate').value) / 100;
+        const rewardRatio = parseFloat(document.getElementById('rewardRatio').value);
+        const resDiv = document.getElementById('strategyResult');
+        
+        if (isNaN(target) || isNaN(maxDD) || isNaN(balance) || isNaN(riskPct) || isNaN(winRate) || isNaN(rewardRatio) || balance<=0 || target<=0 || maxDD<=0) {
+          resDiv.style.display = 'block';
+          resDiv.innerHTML = '<span style="color:#ff8a8a;">❌ Enter valid numbers for all strategy fields.</span>';
+          return;
+        }
+        
+        const riskAmount = (riskPct / 100) * balance;
+        const rewardAmount = riskAmount * rewardRatio;
+        const lossRate = 1 - winRate;
+        const expectancy = (winRate * rewardAmount) - (lossRate * riskAmount);
+        const isPositive = expectancy > 0;
+        
+        const consecutiveLossesToRuin = Math.floor(maxDD / riskAmount);
+        
+        let html = `<div><strong>🎯 Target: $${target.toFixed(2)}</strong> | Drawdown limit: $${maxDD.toFixed(2)}</div>`;
+        html += `<div style="margin-top:0.6rem;">📐 Risk per trade: $${riskAmount.toFixed(2)} (${riskPct}%) | Reward: $${rewardAmount.toFixed(2)}</div>`;
+        html += `<div style="margin-top:0.5rem; font-weight:600;">📊 Expectancy: $${expectancy.toFixed(2)} per trade 
+                  <span class="badge ${isPositive ? 'badge-green' : 'badge-red'}">${isPositive ? '✅ Positive Edge' : '❌ Negative Edge (Ruin Risk)'}</span></div>`;
+        html += `<div style="margin-top:0.8rem;"><strong>⚠️ Risk Ruin Analysis:</strong> Max consecutive losses before drawdown breach: <strong>${consecutiveLossesToRuin}</strong></div>`;
+        html += `<div style="margin-top:0.4rem; font-size:0.9rem;">📌 Win rate ${(winRate*100).toFixed(1)}% with R:R ${rewardRatio}:1. ${isPositive ? 'Structural edge detected.' : 'High probability of ruin over time.'}</div>`;
+        resDiv.style.display = 'block';
+        resDiv.innerHTML = html;
+      });
+
+      themeBtn.innerHTML = body.classList.contains('light-mode') ? '☀️ Light Mode' : '🌓 Dark/Light';
+    })();
+  </script>
+</body>
+</html>
